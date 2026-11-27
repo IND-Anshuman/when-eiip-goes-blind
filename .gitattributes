@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.parquet binary
+*.gz binary
+*.pptx binary
+*.ipynb text eol=lf
+Makefile text eol=lf
+*.sh text eol=lf

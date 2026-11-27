@@ -1,0 +1,37 @@
+# Full ablation: 3 windows, S1-S4, baselines + factorial (positional / spectral / trivial / spectral+trivial /
+# residual) x (eiip, voss, zcurve, combined) + sensitivity arms. Add A_epelfile when paths.epel_features is set.
+experiment: full_ablation
+label_source: epel_A
+seed: 20261007
+windows: [51, 101, 201]
+primary_window: 101
+splits: [S1, S2, S3, S4]
+primary_split: S3
+models:
+  lr: {grid: {C: [0.01, 0.1, 1, 10]}, fixed: {penalty: l2, class_weight: balanced, max_iter: 2000, solver: lbfgs}}
+  rf: {grid: {max_depth: [null, 8, 16], min_samples_leaf: [1, 5]}, fixed: {n_estimators: 500, class_weight: balanced_subsample, n_jobs: -1}}
+headline_model: lr
+inner_folds: 5
+outer_folds: 5
+arms: [A_site, A_window, B_eiip, B_voss, B_zcurve, B_combined, C_sbs96, D_onehot,
+       pos_eiip, pos_voss, pos_zcurve, pos_combined,
+       S_eiip, S_voss, S_zcurve, S_combined,
+       SB_eiip, SB_voss, SB_zcurve, SB_combined,
+       R_eiip, R_voss, R_zcurve, R_combined,
+       S_voss_perchannel, B_snr_eiip, B_snr_voss, B_snr_zcurve, C_tri64, D_kmer3]
+slices: [overall, "C>T", "C>A", "C>G", "T>A", "T>C", "T>G", nonC>T, eiip_blind, eiip_visible]
+min_slice_n: 30
+bootstrap: {B: 2000, level: 0.95, max_redraw_frac: 0.10}
+comparisons:
+  - {id: PC1,  a: SB_voss,  b: B_voss, slice: overall,    split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC1A, a: SB_voss,  b: A_site, slice: overall,    split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC2,  a: S_voss,   b: S_eiip, slice: "C>T",      split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC3,  a: S_zcurve, b: S_eiip, slice: "C>T",      split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC4V, a: S_voss,   b: A_site, slice: "C>T",      split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC4Z, a: S_zcurve, b: A_site, slice: "C>T",      split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC6,  a: SB_combined, b: B_combined, slice: overall, split: S3, w: 101, model: lr}
+  - {id: PC7,  a: S_voss,   b: S_eiip, slice: eiip_blind, split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC8_1, a: SB_voss,  b: B_voss, slice: overall, split: S2, w: 101, model: lr, preregistered: true}
+  - {id: PC8_2, a: S_voss,   b: S_eiip, slice: "C>T",   split: S2, w: 101, model: lr, preregistered: true}
+  - {id: PC8_3, a: S_zcurve, b: S_eiip, slice: "C>T",   split: S2, w: 101, model: lr, preregistered: true}
+expand_vs_b: [eiip, voss, zcurve, combined]

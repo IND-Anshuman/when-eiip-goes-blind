@@ -1,0 +1,13 @@
+tool,split,status,n_overlap,AUPRC,AUROC,note
+E_epel_full,S1,not run,0,not run,not run,full multi-feature stack (upper-bound reference); S1 shares genes between train and test
+E_epel_full,S2,not run,0,not run,not run,full multi-feature stack (upper-bound reference); S1 shares genes between train and test
+E_silva,S1,not run,0,not run,not run,
+E_silva,S2,not run,0,not run,not run,
+E_trap,S1,not run,0,not run,not run,
+E_trap,S2,not run,0,not run,not run,
+E_synvep,S1,not run,0,not run,not run,
+E_synvep,S2,not run,0,not run,not run,
+E_preddsmc,S1,not run,0,not run,not run,
+E_preddsmc,S2,not run,0,not run,not run,
+E_epsmic,S1,not run,0,not run,not run,
+E_epsmic,S2,not run,0,not run,not run,

@@ -1,0 +1,23 @@
+{
+ "arms": [
+  "A_site",
+  "B_eiip",
+  "B_voss",
+  "B_zcurve",
+  "C_sbs96",
+  "D_onehot",
+  "S_eiip",
+  "S_voss",
+  "S_zcurve",
+  "SB_eiip",
+  "SB_voss",
+  "SB_zcurve"
+ ],
+ "model": "lr",
+ "w": 101,
+ "run_id": "7ed47d783e53",
+ "profile": "synthetic",
+ "experiment": "mvp",
+ "label_source": "epel_A",
+ "git_commit": "uncommitted"
+}

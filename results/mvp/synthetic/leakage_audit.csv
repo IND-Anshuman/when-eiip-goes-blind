@@ -1,0 +1,8 @@
+scheme,fold,n_train,n_test,shared_groups,test_window_overlap_201,test_duplicate_window_101
+S1,0,1470,330,26,44,1
+S2,0,1470,270,0,0,0
+S3,0,1434,366,0,0,0
+S3,1,1446,354,0,0,0
+S3,2,1440,360,0,0,0
+S3,3,1434,366,0,0,0
+S3,4,1446,354,0,0,0

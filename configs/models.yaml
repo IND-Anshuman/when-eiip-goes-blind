@@ -1,0 +1,18 @@
+# Model grids (locked; TC-MOD-001/002). Every random_state is derived from the global seed.
+lr:
+  grid: {C: [0.01, 0.1, 1, 10]}
+  fixed: {penalty: l2, class_weight: balanced, max_iter: 2000, solver: lbfgs}
+rf:
+  grid: {max_depth: [null, 8, 16], min_samples_leaf: [1, 5]}
+  fixed: {n_estimators: 500, class_weight: balanced_subsample, n_jobs: -1}
+lgbm:
+  grid: {num_leaves: [15, 31]}
+  fixed:
+    learning_rate: 0.05
+    n_estimators: 2000
+    early_stopping_rounds: 100
+    min_child_samples: 20
+    subsample: 0.8
+    colsample_bytree: 0.8
+    is_unbalance: true
+headline: lr

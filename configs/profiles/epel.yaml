@@ -1,0 +1,12 @@
+# Real MVP profile: EPEL ID lists at the pinned commit, hg19 FASTA and GENCODE v50lift37 (GRCh37 only).
+# Point epel paths at your EPEL clone with --set, e.g. --set paths.ids_train=D:/EPEL/data/id_train_close7.txt
+build_guard: true
+verify_epel_checksums: true
+paths:
+  epel_dir: /workspace/EPEL
+  genome_fasta: data/raw/hg19/hg19.fa
+  annotation_gtf: data/raw/gencode/gencode.v50lift37.annotation.gtf.gz
+  ids_train: /workspace/EPEL/data/id_train_close7.txt
+  ids_test: /workspace/EPEL/data/id_test_close7.txt
+  epel_features: /workspace/EPEL/data/features/all_features_filter_small.txt
+  epel_scores: /workspace/EPEL/out/ulti_data/test_score.vcf

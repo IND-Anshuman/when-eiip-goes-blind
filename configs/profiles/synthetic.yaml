@@ -1,0 +1,9 @@
+# Offline profile: synthetic fixtures from `eiipblind synthetic` (no network, no COSMIC, no hg19).
+# The null-label check uses: --set paths.ids_train=data/synthetic/ids_null_train.tsv
+#                            --set paths.ids_test=data/synthetic/ids_null_test.tsv
+build_guard: false
+paths:
+  genome_fasta: data/synthetic/genome.fa
+  annotation_gtf: data/synthetic/annotation.gtf
+  ids_train: data/synthetic/ids_train.tsv
+  ids_test: data/synthetic/ids_test.tsv

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "when-eiip-goes-blind"
+dynamic = ["version"]
+description = "Mutation-class analysis of spectral versus positional DNA features for synonymous driver prediction"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "When EIIP Goes Blind project team"}]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "pyfaidx>=0.8",
+    "pyyaml>=6",
+    "pydantic>=2.5",
+    "typer>=0.12",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+gbm = ["lightgbm>=4"]
+demo = ["streamlit>=1.32"]
+
+[project.scripts]
+eiipblind = "eiipblind.cli:app"
+
+[tool.hatch.version]
+path = "src/eiipblind/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eiipblind"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "NPY", "PD", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+[[tool.mypy.overrides]]
+module = ["eiipblind.encodings.*", "eiipblind.spectral.*", "eiipblind.features.*", "eiipblind.evaluation.*", "eiipblind.splits.*"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: long-running", "epel: needs /workspace/EPEL", "network: needs internet (never in CI)"]
+addopts = "-ra --strict-markers -m 'not network'"
+
+[tool.coverage.run]
+branch = true
+source = ["eiipblind"]

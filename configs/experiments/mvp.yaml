@@ -1,0 +1,29 @@
+# MVP suite: W = 101, 12 arms, LR + RF, pre-registered comparisons PC1-PC4 and PC7.
+# S2 is included (beyond the S1 + S3 MVP list) because the locked verdict needs the S2 sign check.
+experiment: mvp
+label_source: epel_A
+seed: 20261007
+windows: [101]
+primary_window: 101
+splits: [S1, S2, S3]
+primary_split: S3
+models:
+  lr: {grid: {C: [0.01, 0.1, 1, 10]}, fixed: {penalty: l2, class_weight: balanced, max_iter: 2000, solver: lbfgs}}
+  rf: {grid: {max_depth: [null, 8, 16], min_samples_leaf: [1, 5]}, fixed: {n_estimators: 500, class_weight: balanced_subsample, n_jobs: -1}}
+headline_model: lr
+inner_folds: 5
+outer_folds: 5
+arms: [A_site, B_eiip, B_voss, B_zcurve, C_sbs96, D_onehot, S_eiip, S_voss, S_zcurve, SB_eiip, SB_voss, SB_zcurve]
+slices: [overall, "C>T", "C>A", "C>G", "T>A", "T>C", "T>G", nonC>T, eiip_blind, eiip_visible]
+min_slice_n: 30
+bootstrap: {B: 2000, level: 0.95, max_redraw_frac: 0.10}
+comparisons:
+  - {id: PC1,  a: SB_voss,  b: B_voss, slice: overall,    split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC1A, a: SB_voss,  b: A_site, slice: overall,    split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC2,  a: S_voss,   b: S_eiip, slice: "C>T",      split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC3,  a: S_zcurve, b: S_eiip, slice: "C>T",      split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC4V, a: S_voss,   b: A_site, slice: "C>T",      split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC4Z, a: S_zcurve, b: A_site, slice: "C>T",      split: S3, w: 101, model: lr, preregistered: true}
+  - {id: PC7,  a: S_voss,   b: S_eiip, slice: eiip_blind, split: S3, w: 101, model: lr, preregistered: true}
+# Exploratory: S_<enc> vs B_<enc> and SB_<enc> vs B_<enc> (overall, S3, LR, primary W); also feed HONEST NEGATIVE.
+expand_vs_b: [eiip, voss, zcurve]

@@ -1,0 +1,14 @@
+# LABEL_LOCK
+- Lock version: 1
+- Locked at (IST): 2026-11-20T03:16:07+05:30
+- Label path: epel_A
+- Genome build: GRCh37 / hg19
+- Positive rule: COSMIC recurrence r >= 7 (proxy driver); negative rule: r = 1 (proxy passenger)
+- Exclusions applied here: ref mismatch = 0; not in CDS = 0; > 10% N in window = 0
+- Counts: N = 1800, N+ = 900, N- = 900, pi = 0.5000 (train 0.4939, test 0.5273)
+- Mutation classes (SBS-6): C>T: 541, C>A: 308, C>G: 326, T>A: 196, T>C: 208, T>G: 221
+- Encoded EIIP-blind subset (encoded C>T or T>C): n = 325, pi = 0.4400
+- Codon phase: p=0: 49, p=1: 0, p=2: 1751
+- Synonymous check: synonymous in selected transcript = 1800; fallback transcript = 0; not synonymous in any = 0
+- ID list SHA256: train 74a03590…, test bacd2db1…
+- Statement: labels are recurrence proxies, not experimental driver status.

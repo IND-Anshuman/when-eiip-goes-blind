@@ -1,0 +1,42 @@
+# Private data and run outputs (anchored so src/eiipblind/data/ stays tracked)
+/data/
+/runs/
+/dist/
+/build/
+*.duckdb
+*.duckdb.wal
+*.joblib
+*.npz
+*.fa
+*.fa.gz
+*.fai
+*.gtf.gz
+*.maf.gz
+*[Cc]osmic*.tsv*
+*[Cc]osmic*.csv*
+*[Cc]osmic*.vcf*
+.env
+
+# Python, tooling, caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.benchmarks/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+/site/
+/docs/site/
+mutants/
+.DS_Store
+Thumbs.db
+
+# Fixtures are committed on purpose, including FASTA and index files
+!tests/fixtures/**

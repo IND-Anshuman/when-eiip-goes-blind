@@ -1,0 +1,7 @@
+# Defaults; configs/profiles/<profile>.yaml supplies the input paths.
+profile: synthetic
+seed: 20261007
+paths:
+  data_dir: data
+  runs_dir: runs
+  results_dir: results
