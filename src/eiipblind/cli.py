@@ -101,6 +101,26 @@ def run(
 
 
 @app.command()
+def explore(
+    experiment: Path = typer.Option(Path("configs/experiments/mvp.yaml"), help="Experiment YAML."),
+    profile: str = typer.Option(None, help="synthetic or epel (default from configs/default.yaml)."),
+    config: Path = typer.Option(None, help="Main config (default configs/default.yaml)."),
+    set_: list[str] = typer.Option([], "--set", help="Config override, same as for `run`."),
+    exp_set: list[str] = typer.Option([], "--exp-set", help="Experiment override, same as for `run`."),
+    predictions: Path = typer.Option(None, help="predictions.csv of the run (default: runs/<run_id>/)."),
+    bootstrap: int = typer.Option(None, help="Bootstrap replicates (default: the experiment's B)."),
+) -> None:
+    """Exploratory (not pre-registered) EIIP-blindness analysis: X1 feature level, X2 interaction."""
+    from eiipblind.explore import run_explore
+
+    root = project_root()
+    cfg = load_config(config or root / "configs" / "default.yaml", profile, set_)
+    exp_path = experiment if experiment.is_absolute() else root / experiment
+    exp = load_experiment(exp_path, exp_set)
+    run_explore(cfg, exp, root, predictions, bootstrap)
+
+
+@app.command()
 def demo(port: int = typer.Option(8501, help="Port for the Streamlit server.")) -> None:
     """Launch the Streamlit demo UI (needs the [demo] extra: uv sync --extra demo)."""
     import subprocess
